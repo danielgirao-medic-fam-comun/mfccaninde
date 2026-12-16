@@ -1,0 +1,9 @@
+PROJETO RECUPERADO DO ARQUIVO UNIFICADO
+
+- Arquivos de texto recuperados; .env omitido por seguranca.
+- Logomarcas anexadas pelo usuario incluidas em logomarcas/.
+- Favicon e imagem redimensionada original nao estavam no TXT.
+- O projeto ainda depende de recursos Lovable Cloud, de referencias a assets do Lovable e do pacote @lovable.dev/vite-tanstack-config.
+- NAO ESTA PRONTO PARA PUBLICACAO EM CLOUDFLARE SEM ADAPTACAO E TESTES.
+- Nao incluir segredos ou credenciais em commits.
+- Se o repositorio for publico, revisar o codigo e informacoes institucionais antes de publicar.
