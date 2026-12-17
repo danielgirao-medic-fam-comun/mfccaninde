@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import logoResidencia from "@/assets/logo-residencia-600.png.asset.json";
+const logoResidencia = "/logomarcas/logo-residencia-mfc-caninde.png";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
