@@ -6,7 +6,6 @@ import type { Category, Tool } from "@/lib/catalog.types";
 import { getToolRoute } from "@/lib/tool-routes";
 
 import { pendingBadge } from "./compact-card";
-import { FavoriteButton } from "./favorite-button";
 import { ToolIcon } from "./tool-icon";
 
 export function ToolCard({ tool, category }: { tool: Tool; category: Category | undefined }) {
@@ -32,7 +31,6 @@ export function ToolCard({ tool, category }: { tool: Tool; category: Category | 
     <article className="group relative flex h-full flex-col rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-teal">
       <div className="flex items-start justify-between gap-3">
         <ToolIcon icon={tool.icon} color={color} />
-        <FavoriteButton slug={tool.slug} name={tool.name} className="relative z-10 -mr-2 -mt-2" />
       </div>
       <h3 className="mt-4 font-sans text-base font-semibold text-foreground">
         <Link to={route} className="after:absolute after:inset-0 after:rounded-xl">
