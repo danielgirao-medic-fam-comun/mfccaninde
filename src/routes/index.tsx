@@ -25,7 +25,11 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { data } = useSuspenseQuery(catalogQueryOptions);
   // One flat list, in catalog order (area order, then tool order), with no area headings.
-  const tools = data.categories.flatMap((c) => data.tools.filter((t) => t.categoryId === c.id));
+  const tools = [...data.tools].sort((a, b) => {
+  if (a.status === "active" && b.status !== "active") return -1;
+  if (a.status !== "active" && b.status === "active") return 1;
+  return 0;
+});
 
   return (
     <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6">
