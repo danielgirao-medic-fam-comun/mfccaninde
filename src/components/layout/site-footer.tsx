@@ -19,7 +19,7 @@ export function SiteFooter() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-6">
             <img
-              src={logoResidencia.url}
+              src={logoResidencia}
               alt="Logomarca da Residência MFC Canindé"
               width={554}
               height={600}
@@ -27,7 +27,7 @@ export function SiteFooter() {
               className="h-20 w-auto"
             />
             <img
-              src={logoEstacio.url}
+              src={logoEstacio}
               alt="Logomarca da Estácio"
               width={738}
               height={186}
