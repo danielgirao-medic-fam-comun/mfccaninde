@@ -1,8 +1,8 @@
 
 import { Link } from "@tanstack/react-router";
 
-import logoEstacio from "@/assets/logo-estacio.png.asset.json";
-import logoResidencia from "@/assets/logo-residencia-600.png.asset.json";
+const logoEstacio = "/logomarcas/logo-estacio.png";
+const logoResidencia = "/logomarcas/logo-residencia-mfc-caninde.png";
 
 const linkClass = "text-sm text-foreground underline-offset-4 hover:text-teal-strong hover:underline";
 
