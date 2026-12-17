@@ -9,7 +9,6 @@ import { catalogQueryOptions } from "@/lib/catalog-query";
 import { formatDateBr } from "@/lib/calculators/gestational";
 import type { ToolSlug } from "@/lib/tool-routes";
 
-import { FavoriteButton } from "./favorite-button";
 import { ToolIcon } from "./tool-icon";
 
 export function PrivacyNotice() {
@@ -77,7 +76,6 @@ export function ToolPage({
             <p className="mt-2 max-w-2xl text-muted-foreground">{tool?.description}</p>
           </div>
         </div>
-        {tool && <FavoriteButton slug={tool.slug} name={tool.name} />}
       </header>
 
       {showPrivacyNotice && (
