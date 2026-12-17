@@ -90,7 +90,7 @@ export function SiteHeader() {
         {/* The logo and the name are the way back to the home page. */}
         <Link to="/" className="flex min-w-0 items-center gap-3 rounded-lg lg:shrink-0">
           <img
-            src={logoResidencia.url}
+            src={logoResidencia}
             alt="Logomarca da Residência MFC Canindé"
             width={554}
             height={600}
