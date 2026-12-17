@@ -12,9 +12,14 @@ export interface UsefulLink {
  */
 export const USEFUL_LINKS: UsefulLink[] = [
   {
-    name: "Ministério da Saúde",
-    description: "Portal oficial com informações, políticas e publicações em saúde.",
-    href: "https://www.gov.br/saude/pt-br",
+    name: "Notepad Modelos",
+    description: "Modelos textuais prontos para a prática da MFC",
+    href: "https://www.protectedtext.com/rmfcsaof",
+  },
+  {
+    name: "Linhas de Cuidado",
+    description: "Materiais do MS de seguimento de cuidado em saúde.",
+    href: "https://linhasdecuidado.saude.gov.br/portal/",
   },
 ];
 
