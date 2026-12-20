@@ -25,7 +25,7 @@ type ToolRow = [
 ];
 
 const rows: ToolRow[] = [
-  ["bloco-notas-soap", "Bloco de notas clínico (SOAP)", "Evolução estruturada em Subjetivo, Objetivo, Avaliação e Plano, pronta para copiar.", "prontuario-consulta", "notebook-pen", ["soap", "evolução", "prontuário", "registro", "anamnese", "consulta"], "active", true],
+  ["bloco-notas-soap", "Bloco de notas clínico (SOAP)", "Evolução estruturada em Subjetivo, Objetivo, Avaliação e Plano, pronta para copiar.", "prontuario-consulta", "notebook-pen", ["soap", "evolução", "prontuário", "registro", "anamnese", "consulta"], "in_development", false],
   ["organizador-informacoes-clinicas", "Organizador de informações clínicas", "Organização de textos e dados clínicos soltos em um registro ordenado.", "prontuario-consulta", "list-tree", ["arrumador", "organizar", "texto"], "in_development", false],
   ["cronometro-consulta", "Cronômetro de consulta", "Acompanhamento do tempo de atendimento.", "prontuario-consulta", "timer", ["tempo", "relógio", "duração"], "in_development", false],
   ["gerador-textos-clinicos", "Gerador de textos clínicos", "Modelos de texto para registros frequentes da consulta.", "prontuario-consulta", "file-text", ["modelo", "texto", "atestado", "declaração"], "in_development", false],
@@ -75,7 +75,6 @@ const rows: ToolRow[] = [
 
   ["protocolos", "Protocolos", "Protocolos de referência para a Atenção Primária.", "referencias-e-recursos", "file-check", ["protocolos"], "in_development", false],
   ["diretrizes", "Diretrizes", "Diretrizes clínicas de referência.", "referencias-e-recursos", "book-open", ["diretrizes", "guidelines"], "in_development", false],
-  ["links-uteis", "Links úteis", "Seleção de recursos externos de apoio.", "referencias-e-recursos", "link", ["links", "sites"], "in_development", false],
   ["materiais-educacionais", "Materiais educacionais", "Materiais de estudo para residentes.", "referencias-e-recursos", "graduation-cap", ["ensino", "estudo", "residência"], "in_development", false],
   ["apoio-preceptoria", "Recursos de apoio à preceptoria", "Materiais de apoio ao ensino em serviço.", "referencias-e-recursos", "presentation", ["preceptoria", "ensino"], "in_development", false],
 ];
