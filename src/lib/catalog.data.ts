@@ -59,7 +59,7 @@ const rows: ToolRow[] = [
   ["organizacao-avaliacao-mental", "Organização da avaliação clínica", "Roteiro da avaliação clínica em saúde mental.", "saude-mental", "list-tree", ["saúde mental", "avaliação", "roteiro"], "in_development", false],
 
   ["visita-domiciliar", "Organização da visita domiciliar", "Registro da avaliação no domicílio com resumo estruturado da visita.", "atencao-domiciliar", "home", ["visita", "domicílio", "cuidador", "acamado", "vd"], "active", true],
-  ["elegibilidade-atencao-domiciliar", "Avaliação de elegibilidade", "Apoio à avaliação de elegibilidade. Aguarda critérios normativos verificados.", "atencao-domiciliar", "clipboard-check", ["elegibilidade", "atenção domiciliar", "modalidade"], "in_development", false],
+  ["elegibilidade-atencao-domiciliar", "Avaliação de elegibilidade", "Ferramenta online para avaliação da elegibilidade e classificação da complexidade assistencial na Atenção Domiciliar, conforme o IAEC-AD.", "atencao-domiciliar", "clipboard-check", ["elegibilidade", "atenção domiciliar", "modalidade"], "active", false],
   ["funcionalidade-atencao-domiciliar", "Avaliação de funcionalidade", "Instrumentos validados de avaliação funcional.", "atencao-domiciliar", "activity", ["funcionalidade", "avd"], "in_development", false],
   ["suporte-familiar", "Avaliação do suporte familiar", "Avaliação da rede de apoio e do cuidador.", "atencao-domiciliar", "users", ["família", "cuidador", "rede de apoio"], "in_development", false],
   ["vulnerabilidade-atencao-domiciliar", "Avaliação de vulnerabilidade", "Avaliação de vulnerabilidade no contexto domiciliar.", "atencao-domiciliar", "shield-alert", ["vulnerabilidade", "risco"], "in_development", false],
@@ -145,6 +145,23 @@ const references: ToolReference[] = [
     url: null,
     version: "2016",
     reviewedAt: "2026-12-15",
+  {
+    id: "ref-iaec-ad-2016",
+    toolId: "elegibilidade-atencao-domiciliar",
+    title: "Portaria nº 825, de 25 de abril de 2016",
+    source: "Brasil. Ministério da Saúde.",
+    url: null,
+    version: "2016b",
+    reviewedAt: null,
+  },
+  {
+    id: "ref-iaec-ad-2023",
+    toolId: "elegibilidade-atencao-domiciliar",
+    title: "Nota Técnica nº 10/2023 – Instrumento de Avaliação da Elegibilidade e Complexidade da Atenção Domiciliar (IAEC-AD)",
+    source: "Brasil. Ministério da Saúde.",
+    url: null,
+    version: "2023",
+    reviewedAt: null,
   },
   {
     id: "ref-soap-1",
