@@ -146,6 +146,21 @@ const references: ToolReference[] = [
     version: "2016",
     reviewedAt: "2026-12-15",
   },
+    {
+    id: "iaec-ad-portaria-825-2016",
+    toolId: "elegibilidade-atencao-domiciliar",
+    title: "Portaria nº 825, de 25 de abril de 2016",
+    citation:
+      "BRASIL. Ministério da Saúde. Portaria nº 825, de 25 de abril de 2016.",
+  },
+  {
+    id: "iaec-ad-nota-tecnica-10-2023",
+    toolId: "elegibilidade-atencao-domiciliar",
+    title:
+      "Nota Técnica nº 10/2023 – Instrumento de Avaliação da Elegibilidade e Complexidade da Atenção Domiciliar (IAEC-AD)",
+    citation:
+      "BRASIL. Ministério da Saúde. Nota Técnica nº 10/2023. Instrumento de Avaliação da Elegibilidade e Complexidade da Atenção Domiciliar (IAEC-AD). 2023.",
+  },
   {
     id: "ref-soap-1",
     toolId: "bloco-notas-soap",
