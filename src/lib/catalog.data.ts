@@ -145,7 +145,8 @@ const references: ToolReference[] = [
     url: null,
     version: "2016",
     reviewedAt: "2026-12-15",
-  {
+  },
+    {
     id: "ref-iaec-ad-2016",
     toolId: "elegibilidade-atencao-domiciliar",
     title: "Portaria nº 825, de 25 de abril de 2016",
