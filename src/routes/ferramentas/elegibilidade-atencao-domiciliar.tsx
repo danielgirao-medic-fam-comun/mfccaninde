@@ -1,6 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { ToolPage } from "@/components/tools/tool-page";
+import { Button } from "@/components/ui/button";
+
+import {
+  RouteError,
+  RouteNotFound,
+} from "@/components/layout/route-states";
+
+import {
+  pageHead,
+  toolLoader,
+} from "@/lib/route-helpers";
+
 import {
   criarAvaliacaoIAECAD,
   calcularIAECAD,
@@ -10,81 +23,43 @@ import {
   type IndicacaoClinica,
   type CriterioEspecial,
   type GrauDependencia,
-} from "../../lib/clinical-tools/iaec-ad";
+} from "@/lib/clinical-tools/iaec-ad";
 
 import {
   obterReferenciasIAECAD,
-} from "../../lib/clinical-tools/references";
+} from "@/lib/clinical-tools/references";
+
+/* =====================================================
+   CONFIGURAÇÃO DA ROTA
+===================================================== */
 
 export const Route = createFileRoute(
   "/ferramentas/elegibilidade-atencao-domiciliar"
 )({
+  loader: toolLoader("elegibilidade-atencao-domiciliar"),
+
+  head: () =>
+    pageHead(
+      "Elegibilidade para Atenção Domiciliar",
+      "Instrumento de Avaliação da Elegibilidade e Complexidade da Atenção Domiciliar (IAEC-AD)."
+    ),
+
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
+
   component: IAECADPage,
 });
 
-const estilos = {
-  pagina: {
-    maxWidth: 920,
-    margin: "0 auto",
-    padding: "24px 16px",
-    fontFamily: "inherit",
-  } as React.CSSProperties,
-
-  secao: {
-    border: "1px solid #dce3e8",
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 20,
-    background: "#ffffff",
-  } as React.CSSProperties,
-
-  titulo: {
-    fontSize: 28,
-    fontWeight: 700,
-    marginBottom: 12,
-  } as React.CSSProperties,
-
-  subtitulo: {
-    fontSize: 19,
-    fontWeight: 600,
-    marginBottom: 18,
-  } as React.CSSProperties,
-
-  pergunta: {
-    marginBottom: 20,
-  } as React.CSSProperties,
-
-  rotulo: {
-    display: "block",
-    fontWeight: 600,
-    marginBottom: 8,
-  } as React.CSSProperties,
-
-  opcao: {
-    display: "flex",
-    alignItems: "flex-start",
-    gap: 8,
-    marginBottom: 9,
-    cursor: "pointer",
-  } as React.CSSProperties,
-
-  botao: {
-    padding: "12px 18px",
-    borderRadius: 8,
-    border: "none",
-    background: "#176b58",
-    color: "#ffffff",
-    fontWeight: 600,
-    cursor: "pointer",
-  } as React.CSSProperties,
-};
+/* =====================================================
+   COMPONENTES AUXILIARES
+===================================================== */
 
 type Opcao<T extends string> = {
   valor: T;
   texto: string;
 };
 
-function PerguntaSelecao<T extends string>({
+function CampoSelecao<T extends string>({
   titulo,
   valor,
   opcoes,
@@ -96,25 +71,27 @@ function PerguntaSelecao<T extends string>({
   onChange: (valor: T) => void;
 }) {
   return (
-    <div style={estilos.pergunta}>
-      <label style={estilos.rotulo}>{titulo}</label>
+    <div className="space-y-2">
+      <label className="block text-sm font-medium">
+        {titulo}
+      </label>
 
       <select
         value={valor ?? ""}
-        onChange={(event) => onChange(event.target.value as T)}
-        style={{
-          width: "100%",
-          padding: 11,
-          border: "1px solid #cbd5e1",
-          borderRadius: 8,
-          background: "#fff",
-          color: "#17212b",
-        }}
+        onChange={(event) =>
+          onChange(event.target.value as T)
+        }
+        className="w-full rounded-lg border border-input bg-background px-3 py-3 text-sm text-foreground"
       >
-        <option value="">Selecione uma alternativa</option>
+        <option value="">
+          Selecione uma alternativa
+        </option>
 
         {opcoes.map((opcao) => (
-          <option key={opcao.valor} value={opcao.valor}>
+          <option
+            key={opcao.valor}
+            value={opcao.valor}
+          >
             {opcao.texto}
           </option>
         ))}
@@ -123,7 +100,7 @@ function PerguntaSelecao<T extends string>({
   );
 }
 
-function PerguntaBinaria({
+function CampoBinario({
   titulo,
   valor,
   onChange,
@@ -133,7 +110,7 @@ function PerguntaBinaria({
   onChange: (valor: boolean) => void;
 }) {
   return (
-    <PerguntaSelecao
+    <CampoSelecao
       titulo={titulo}
       valor={
         valor === null
@@ -146,14 +123,42 @@ function PerguntaBinaria({
         { valor: "sim", texto: "Sim" },
         { valor: "nao", texto: "Não" },
       ]}
-      onChange={(resposta) => onChange(resposta === "sim")}
+      onChange={(resposta) =>
+        onChange(resposta === "sim")
+      }
     />
   );
 }
 
+function Secao({
+  titulo,
+  children,
+}: {
+  titulo: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <h2 className="mb-5 text-lg font-semibold text-brand">
+        {titulo}
+      </h2>
+
+      <div className="space-y-5">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* =====================================================
+   COMPONENTE PRINCIPAL
+===================================================== */
+
 function IAECADPage() {
   const [avaliacao, setAvaliacao] =
-    useState<AvaliacaoIAECAD>(criarAvaliacaoIAECAD);
+    useState<AvaliacaoIAECAD>(
+      criarAvaliacaoIAECAD
+    );
 
   const [mostrarResultado, setMostrarResultado] =
     useState(false);
@@ -174,7 +179,9 @@ function IAECADPage() {
     setMostrarResultado(false);
   }
 
-  function alternarIndicacao(indicacao: IndicacaoClinica) {
+  function alternarIndicacao(
+    indicacao: IndicacaoClinica
+  ) {
     const atuais = avaliacao.indicacoesClinicas;
 
     atualizar(
@@ -185,7 +192,9 @@ function IAECADPage() {
     );
   }
 
-  function alternarCriterio(criterio: CriterioEspecial) {
+  function alternarCriterio(
+    criterio: CriterioEspecial
+  ) {
     const atuais = avaliacao.criteriosEspeciais;
 
     atualizar(
@@ -201,17 +210,8 @@ function IAECADPage() {
     setMostrarResultado(false);
   }
 
-  function gerarResultado() {
+  function calcular() {
     setMostrarResultado(true);
-
-    window.setTimeout(() => {
-      document
-        .getElementById("resultado-iaec-ad")
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-    }, 100);
   }
 
   function exportarPDF() {
@@ -236,134 +236,161 @@ function IAECADPage() {
   ];
 
   return (
-    <main style={estilos.pagina}>
+    <ToolPage
+      slug="elegibilidade-atencao-domiciliar"
+      showPrivacyNotice
+      limitations={[
+        "O IAEC-AD é um instrumento de apoio à avaliação clínica.",
+        "A modalidade sugerida não substitui a avaliação da equipe responsável.",
+        "A indicação da atenção domiciliar depende das condições clínicas, funcionais e familiares.",
+        "As ambiguidades do instrumento original devem ser esclarecidas antes da utilização assistencial.",
+        "A ferramenta não constitui prontuário eletrônico.",
+      ]}
+    >
       <style>
         {`
           @media print {
-            body {
-              background: #ffffff !important;
-            }
-
-            .iaec-formulario,
-            .iaec-acoes,
-            .iaec-nao-imprimir {
-              display: none !important;
-            }
-
-            .iaec-resultado {
-              display: block !important;
-              border: none !important;
-              box-shadow: none !important;
-              padding: 0 !important;
-            }
-
-            .iaec-resultado * {
-              color: #000000 !important;
-            }
-
             @page {
               size: A4;
               margin: 15mm;
+            }
+
+            body {
+              background: white !important;
+            }
+
+            body * {
+              visibility: hidden !important;
+            }
+
+            #relatorio-iaec-ad,
+            #relatorio-iaec-ad * {
+              visibility: visible !important;
+            }
+
+            #relatorio-iaec-ad {
+              position: absolute !important;
+              left: 0 !important;
+              top: 0 !important;
+              width: 100% !important;
+              background: white !important;
+              color: black !important;
+              border: none !important;
+              box-shadow: none !important;
+            }
+
+            #relatorio-iaec-ad * {
+              color: black !important;
+            }
+
+            .nao-imprimir {
+              display: none !important;
+            }
+
+            tr {
+              break-inside: avoid;
             }
           }
         `}
       </style>
 
-      <div className="iaec-nao-imprimir">
-        <h1 style={estilos.titulo}>
-          Elegibilidade para Atenção Domiciliar
-        </h1>
+      <div className="space-y-6">
 
-        <p>
-          Instrumento de Avaliação da Elegibilidade e
-          Complexidade da Atenção Domiciliar (IAEC-AD).
+        <p className="text-sm text-muted-foreground">
+          Preencha os critérios clínicos, funcionais e
+          sociais para calcular a pontuação e obter
+          a modalidade de atenção domiciliar sugerida.
         </p>
 
-        <p>
-          Preencha os critérios abaixo para obter a
-          pontuação e a modalidade de atenção domiciliar
-          sugerida.
-        </p>
-      </div>
+        {/* INDICAÇÕES CLÍNICAS */}
 
-      <div className="iaec-formulario">
-        {/* SEÇÃO 1 */}
-
-        <section style={estilos.secao}>
-          <h2 style={estilos.subtitulo}>
-            1. Indicações clínicas
-          </h2>
-
-          <p>
-            Selecione as condições clínicas identificadas.
+        <Secao titulo="1. Indicações clínicas">
+          <p className="text-sm text-muted-foreground">
+            Selecione as condições presentes.
           </p>
 
           {(
             Object.entries(INDICACOES_CLINICAS) as [
               IndicacaoClinica,
-              string,
+              string
             ][]
           ).map(([chave, descricao]) => (
-            <label key={chave} style={estilos.opcao}>
+            <label
+              key={chave}
+              className="flex items-start gap-3 text-sm"
+            >
               <input
                 type="checkbox"
                 checked={avaliacao.indicacoesClinicas.includes(
                   chave
                 )}
-                onChange={() => alternarIndicacao(chave)}
+                onChange={() =>
+                  alternarIndicacao(chave)
+                }
+                className="mt-1"
               />
 
               <span>{descricao}</span>
             </label>
           ))}
-        </section>
+        </Secao>
 
-        {/* SEÇÃO 2 */}
+        {/* CRITÉRIOS ESPECIAIS */}
 
-        <section style={estilos.secao}>
-          <h2 style={estilos.subtitulo}>
-            2. Critérios especiais AD2 e AD3
-          </h2>
-
-          <p>
-            Selecione os critérios presentes.
+        <Secao titulo="2. Critérios especiais AD2 e AD3">
+          <p className="text-sm text-muted-foreground">
+            Os critérios especiais podem determinar
+            a modalidade independentemente da pontuação.
           </p>
 
           {(
             Object.entries(CRITERIOS_ESPECIAIS) as [
               CriterioEspecial,
-              (typeof CRITERIOS_ESPECIAIS)[CriterioEspecial],
+              (typeof CRITERIOS_ESPECIAIS)[CriterioEspecial]
             ][]
           ).map(([chave, criterio]) => (
-            <label key={chave} style={estilos.opcao}>
+            <label
+              key={chave}
+              className="flex items-start gap-3 text-sm"
+            >
               <input
                 type="checkbox"
                 checked={avaliacao.criteriosEspeciais.includes(
                   chave
                 )}
-                onChange={() => alternarCriterio(chave)}
+                onChange={() =>
+                  alternarCriterio(chave)
+                }
+                className="mt-1"
               />
 
               <span>
-                {criterio.descricao} ({criterio.modalidade})
+                {criterio.descricao}
+                {" "}
+                <strong>
+                  ({criterio.modalidade})
+                </strong>
               </span>
             </label>
           ))}
-        </section>
+        </Secao>
 
-        {/* SEÇÃO 3 */}
+        {/* HISTÓRICO ASSISTENCIAL */}
 
-        <section style={estilos.secao}>
-          <h2 style={estilos.subtitulo}>
-            3. Histórico de utilização dos serviços
-          </h2>
+        <Secao titulo="3. Histórico assistencial">
 
-          <PerguntaSelecao
-            titulo="Internações hospitalares nos últimos três meses"
+          <CampoSelecao
+            titulo="Internações nos últimos três meses"
             valor={avaliacao.internacoes}
             opcoes={[
-              { valor: "nenhuma", texto: "Nenhuma (0)" },
-              { valor: "uma", texto: "Uma (1)" },
+              {
+                valor: "nenhuma",
+                texto: "Nenhuma (0)",
+              },
+              {
+                valor: "uma",
+                texto: "Uma (1)",
+              },
               {
                 valor: "duas_ou_mais",
                 texto: "Duas ou mais (2)",
@@ -378,16 +405,22 @@ function IAECADPage() {
             }
           />
 
-          <PerguntaSelecao
+          <CampoSelecao
             titulo="Atendimentos de urgência nos últimos três meses"
             valor={avaliacao.urgencias}
             opcoes={[
-              { valor: "nenhuma", texto: "Nenhum (0)" },
+              {
+                valor: "nenhuma",
+                texto: "Nenhum (0)",
+              },
               {
                 valor: "uma",
                 texto: "Um atendimento (pontuação a revisar)",
               },
-              { valor: "duas", texto: "Dois (1)" },
+              {
+                valor: "duas",
+                texto: "Dois (1)",
+              },
               {
                 valor: "tres_ou_quatro",
                 texto: "Três ou quatro (2)",
@@ -402,11 +435,14 @@ function IAECADPage() {
             }
           />
 
-          <PerguntaSelecao
+          <CampoSelecao
             titulo="Maior tempo de internação nos últimos três meses"
             valor={avaliacao.tempoInternacao}
             opcoes={[
-              { valor: "nenhuma", texto: "Nenhuma (0)" },
+              {
+                valor: "nenhuma",
+                texto: "Nenhuma (0)",
+              },
               {
                 valor: "menos_de_7_dias",
                 texto: "Menos de sete dias (1)",
@@ -428,17 +464,15 @@ function IAECADPage() {
               atualizar("tempoInternacao", valor)
             }
           />
-        </section>
 
-        {/* SEÇÃO 4 */}
+        </Secao>
 
-        <section style={estilos.secao}>
-          <h2 style={estilos.subtitulo}>
-            4. Vulnerabilidade social
-          </h2>
+        {/* VULNERABILIDADE SOCIAL */}
 
-          <PerguntaSelecao
-            titulo="Relação entre moradores e cômodos"
+        <Secao titulo="4. Vulnerabilidade social">
+
+          <CampoSelecao
+            titulo="Relação moradores/cômodos"
             valor={avaliacao.relacaoMoradoresComodos}
             opcoes={[
               {
@@ -455,28 +489,32 @@ function IAECADPage() {
               },
             ]}
             onChange={(valor) =>
-              atualizar("relacaoMoradoresComodos", valor)
+              atualizar(
+                "relacaoMoradoresComodos",
+                valor
+              )
             }
           />
 
-          <PerguntaBinaria
+          <CampoBinario
             titulo="O suporte familiar ou do cuidador é adequado?"
             valor={avaliacao.suporteFamiliarAdequado}
             onChange={(valor) =>
-              atualizar("suporteFamiliarAdequado", valor)
+              atualizar(
+                "suporteFamiliarAdequado",
+                valor
+              )
             }
           />
-        </section>
 
-        {/* SEÇÃO 5 */}
+        </Secao>
 
-        <section style={estilos.secao}>
-          <h2 style={estilos.subtitulo}>
-            5. Capacidade funcional
-          </h2>
+        {/* FUNCIONALIDADE */}
 
-          <div style={estilos.pergunta}>
-            <label style={estilos.rotulo}>
+        <Secao titulo="5. Capacidade funcional">
+
+          <div className="space-y-2">
+            <label className="block text-sm font-medium">
               Idade em anos
             </label>
 
@@ -493,19 +531,14 @@ function IAECADPage() {
                     : Number(event.target.value)
                 )
               }
-              style={{
-                width: "100%",
-                padding: 11,
-                border: "1px solid #cbd5e1",
-                borderRadius: 8,
-              }}
+              className="w-full rounded-lg border border-input bg-background px-3 py-3 text-sm"
             />
           </div>
 
           {avaliacao.idadeAnos !== null &&
             avaliacao.idadeAnos <= 7 && (
-              <PerguntaBinaria
-                titulo="O desenvolvimento neuropsicomotor está adequado para a idade?"
+              <CampoBinario
+                titulo="O desenvolvimento neuropsicomotor está adequado?"
                 valor={
                   avaliacao.desenvolvimentoNeuropsicomotorAdequado
                 }
@@ -521,7 +554,7 @@ function IAECADPage() {
           {avaliacao.idadeAnos !== null &&
             avaliacao.idadeAnos > 7 && (
               <>
-                <PerguntaSelecao
+                <CampoSelecao
                   titulo="Dependência para banho"
                   valor={avaliacao.banho}
                   opcoes={dependenciaOpcoes}
@@ -530,7 +563,7 @@ function IAECADPage() {
                   }
                 />
 
-                <PerguntaSelecao
+                <CampoSelecao
                   titulo="Dependência para alimentação"
                   valor={avaliacao.alimentacao}
                   opcoes={dependenciaOpcoes}
@@ -539,7 +572,7 @@ function IAECADPage() {
                   }
                 />
 
-                <PerguntaSelecao
+                <CampoSelecao
                   titulo="Dependência para mobilidade"
                   valor={avaliacao.mobilidade}
                   opcoes={dependenciaOpcoes}
@@ -549,219 +582,261 @@ function IAECADPage() {
                 />
               </>
             )}
-        </section>
 
-        {/* SEÇÃO 6 */}
+        </Secao>
 
-        <section style={estilos.secao}>
-          <h2 style={estilos.subtitulo}>
-            6. Polifarmácia
-          </h2>
+        {/* POLIFARMÁCIA */}
 
-          <PerguntaBinaria
+        <Secao titulo="6. Polifarmácia">
+
+          <CampoBinario
             titulo="Utiliza cinco ou mais medicamentos contínuos diariamente?"
             valor={avaliacao.polifarmacia}
             onChange={(valor) =>
               atualizar("polifarmacia", valor)
             }
           />
-        </section>
-      </div>
 
-      {/* AÇÕES */}
+        </Secao>
 
-      <div
-        className="iaec-acoes"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 12,
-          marginBottom: 24,
-        }}
-      >
-        <button
-          type="button"
-          onClick={gerarResultado}
-          style={estilos.botao}
-        >
-          Calcular resultado
-        </button>
+        {/* BOTÕES */}
 
-        <button
-          type="button"
-          onClick={limpar}
-          style={{
-            ...estilos.botao,
-            background: "#64748b",
-          }}
-        >
-          Limpar formulário
-        </button>
-      </div>
+        <div className="nao-imprimir flex flex-wrap gap-3">
 
-      {/* RESULTADO */}
+          <Button
+            type="button"
+            size="lg"
+            onClick={calcular}
+          >
+            Calcular resultado
+          </Button>
 
-      {mostrarResultado && (
-        <section
-          id="resultado-iaec-ad"
-          className="iaec-resultado"
-          style={estilos.secao}
-        >
-          <h2 style={estilos.subtitulo}>
-            Resultado da avaliação
-          </h2>
+          <Button
+            type="button"
+            size="lg"
+            variant="outline"
+            onClick={limpar}
+          >
+            Limpar formulário
+          </Button>
 
-          {!resultado.valido ? (
-            <>
-              <p>
-                Não foi possível concluir a avaliação.
-                Revise os itens abaixo:
+        </div>
+
+        {/* RESULTADO */}
+
+        {mostrarResultado && (
+          <section
+            id="relatorio-iaec-ad"
+            className="rounded-xl border border-border bg-card p-6"
+          >
+            <header className="mb-6 border-b pb-4">
+
+              <p className="text-sm font-semibold">
+                Residência de Medicina de Família
+                e Comunidade de Canindé
               </p>
 
-              <ul>
-                {resultado.pendencias.map((pendencia) => (
-                  <li key={pendencia}>{pendencia}</li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <>
-              <p>
-                <strong>Pontuação total:</strong>{" "}
-                {resultado.pontuacaoTotal} pontos
+              <h2 className="mt-3 text-xl font-bold">
+                Instrumento de Avaliação da Elegibilidade
+                e Complexidade da Atenção Domiciliar
+              </h2>
+
+              <p className="mt-2 text-sm">
+                IAEC-AD
               </p>
 
-              <p>
-                <strong>Modalidade sugerida:</strong>{" "}
-                {resultado.modalidadeSugerida}
+              <p className="mt-2 text-sm">
+                Data da avaliação:{" "}
+                {new Date().toLocaleDateString("pt-BR")}
               </p>
 
-              <p>
-                <strong>Interpretação:</strong>{" "}
-                {resultado.justificativa}
-              </p>
+            </header>
 
-              {resultado.criteriosEspeciaisIdentificados
-                .length > 0 && (
-                <>
-                  <h3>Critérios especiais identificados</h3>
+            {!resultado.valido ? (
+              <div className="space-y-3">
 
-                  <ul>
-                    {resultado.criteriosEspeciaisIdentificados.map(
-                      (criterio) => (
-                        <li key={criterio}>{criterio}</li>
-                      )
-                    )}
-                  </ul>
-                </>
-              )}
+                <h3 className="font-semibold text-destructive">
+                  Avaliação incompleta
+                </h3>
 
-              <h3>Detalhamento da pontuação</h3>
+                <p className="text-sm">
+                  Revise os itens abaixo:
+                </p>
 
-              <div style={{ overflowX: "auto" }}>
-                <table
-                  style={{
-                    width: "100%",
-                    borderCollapse: "collapse",
-                  }}
-                >
-                  <thead>
-                    <tr>
-                      <th style={{ textAlign: "left" }}>
-                        Critério
-                      </th>
+                <ul className="list-disc space-y-2 pl-5 text-sm">
+                  {resultado.pendencias.map(
+                    (pendencia) => (
+                      <li key={pendencia}>
+                        {pendencia}
+                      </li>
+                    )
+                  )}
+                </ul>
 
-                      <th style={{ textAlign: "left" }}>
-                        Resposta
-                      </th>
+              </div>
+            ) : (
+              <div className="space-y-6">
 
-                      <th style={{ textAlign: "right" }}>
-                        Pontos
-                      </th>
-                    </tr>
-                  </thead>
+                <div className="rounded-lg bg-secondary p-5">
 
-                  <tbody>
-                    {resultado.itensPontuacao.map(
-                      (item, indice) => (
-                        <tr key={indice}>
-                          <td style={{ padding: 8 }}>
-                            {item.criterio}
-                          </td>
+                  <p className="text-sm">
+                    Pontuação total
+                  </p>
 
-                          <td style={{ padding: 8 }}>
-                            {item.resposta}
-                          </td>
+                  <p className="text-3xl font-bold text-brand">
+                    {resultado.pontuacaoTotal}
+                    {" "}pontos
+                  </p>
 
-                          <td
-                            style={{
-                              padding: 8,
-                              textAlign: "right",
-                            }}
-                          >
-                            {item.pontos}
-                          </td>
+                  <p className="mt-3 text-sm">
+                    Modalidade sugerida
+                  </p>
+
+                  <p className="text-2xl font-bold text-teal-strong">
+                    {resultado.modalidadeSugerida}
+                  </p>
+
+                </div>
+
+                <div>
+                  <h3 className="font-semibold">
+                    Interpretação
+                  </h3>
+
+                  <p className="mt-2 text-sm">
+                    {resultado.justificativa}
+                  </p>
+                </div>
+
+                {resultado.criteriosEspeciaisIdentificados
+                  .length > 0 && (
+                  <div>
+
+                    <h3 className="font-semibold">
+                      Critérios especiais identificados
+                    </h3>
+
+                    <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">
+                      {resultado.criteriosEspeciaisIdentificados.map(
+                        (criterio) => (
+                          <li key={criterio}>
+                            {criterio}
+                          </li>
+                        )
+                      )}
+                    </ul>
+
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="mb-3 font-semibold">
+                    Detalhamento da pontuação
+                  </h3>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-sm">
+
+                      <thead>
+                        <tr className="border-b">
+                          <th className="p-2 text-left">
+                            Critério
+                          </th>
+
+                          <th className="p-2 text-left">
+                            Resposta
+                          </th>
+
+                          <th className="p-2 text-right">
+                            Pontos
+                          </th>
                         </tr>
-                      )
-                    )}
-                  </tbody>
-                </table>
-              </div>
+                      </thead>
 
-              {resultado.alertas.length > 0 && (
-                <>
-                  <h3>Observações</h3>
+                      <tbody>
+                        {resultado.itensPontuacao.map(
+                          (item, indice) => (
+                            <tr
+                              key={indice}
+                              className="border-b"
+                            >
+                              <td className="p-2">
+                                {item.criterio}
+                              </td>
 
-                  <ul>
-                    {resultado.alertas.map((alerta) => (
-                      <li key={alerta}>{alerta}</li>
+                              <td className="p-2">
+                                {item.resposta}
+                              </td>
+
+                              <td className="p-2 text-right">
+                                {item.pontos}
+                              </td>
+                            </tr>
+                          )
+                        )}
+                      </tbody>
+
+                    </table>
+                  </div>
+                </div>
+
+                {resultado.alertas.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold">
+                      Observações
+                    </h3>
+
+                    <ul className="mt-2 list-disc pl-5 text-sm">
+                      {resultado.alertas.map(
+                        (alerta) => (
+                          <li key={alerta}>
+                            {alerta}
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="border-t pt-4 text-xs">
+
+                  <p>
+                    Este instrumento constitui recurso
+                    de apoio à avaliação clínica e à
+                    organização da atenção domiciliar,
+                    não substituindo o julgamento
+                    profissional.
+                  </p>
+
+                  <h3 className="mt-5 font-semibold">
+                    Referências
+                  </h3>
+
+                  <ol className="mt-2 list-decimal space-y-2 pl-5">
+                    {referencias.map((referencia) => (
+                      <li key={referencia}>
+                        {referencia}
+                      </li>
                     ))}
-                  </ul>
-                </>
-              )}
+                  </ol>
 
-              <p
-                style={{
-                  marginTop: 24,
-                  fontSize: 13,
-                }}
-              >
-                Este instrumento constitui recurso de
-                apoio à avaliação clínica e à organização
-                da atenção domiciliar, não substituindo
-                o julgamento profissional nem os
-                critérios assistenciais vigentes.
-              </p>
+                </div>
 
-              <h3>Referências</h3>
-
-              <ol style={{ fontSize: 12 }}>
-                {referencias.map((referencia) => (
-                  <li
-                    key={referencia}
-                    style={{ marginBottom: 8 }}
+                <div className="nao-imprimir">
+                  <Button
+                    type="button"
+                    onClick={exportarPDF}
                   >
-                    {referencia}
-                  </li>
-                ))}
-              </ol>
+                    Exportar resultado em PDF
+                  </Button>
+                </div>
 
-              <div
-                className="iaec-acoes"
-                style={{ marginTop: 24 }}
-              >
-                <button
-                  type="button"
-                  onClick={exportarPDF}
-                  style={estilos.botao}
-                >
-                  Exportar resultado em PDF
-                </button>
               </div>
-            </>
-          )}
-        </section>
-      )}
-    </main>
+            )}
+          </section>
+        )}
+
+      </div>
+    </ToolPage>
   );
 }
