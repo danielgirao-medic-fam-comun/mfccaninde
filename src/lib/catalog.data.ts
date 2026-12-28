@@ -59,7 +59,7 @@ const rows: ToolRow[] = [
   ["organizacao-avaliacao-mental", "Organização da avaliação clínica", "Roteiro da avaliação clínica em saúde mental.", "saude-mental", "list-tree", ["saúde mental", "avaliação", "roteiro"], "in_development", false],
 
   ["visita-domiciliar", "Organização da visita domiciliar", "Registro da avaliação no domicílio com resumo estruturado da visita.", "atencao-domiciliar", "home", ["visita", "domicílio", "cuidador", "acamado", "vd"], "active", true],
-  ["elegibilidade-atencao-domiciliar", "Avaliação de elegibilidade", "Apoio à avaliação de elegibilidade. Aguarda critérios normativos verificados.", "atencao-domiciliar", "clipboard-check", ["elegibilidade", "atenção domiciliar", "modalidade"], "in_development", false],
+  ["elegibilidade-atencao-domiciliar", "Avaliação de elegibilidade", "Ferramenta online para avaliação da elegibilidade e classificação da complexidade assistencial na Atenção Domiciliar, conforme o IAEC-AD.", "atencao-domiciliar", "clipboard-check", ["elegibilidade", "atenção domiciliar", "modalidade"], "active", false],
   ["funcionalidade-atencao-domiciliar", "Avaliação de funcionalidade", "Instrumentos validados de avaliação funcional.", "atencao-domiciliar", "activity", ["funcionalidade", "avd"], "in_development", false],
   ["suporte-familiar", "Avaliação do suporte familiar", "Avaliação da rede de apoio e do cuidador.", "atencao-domiciliar", "users", ["família", "cuidador", "rede de apoio"], "in_development", false],
   ["vulnerabilidade-atencao-domiciliar", "Avaliação de vulnerabilidade", "Avaliação de vulnerabilidade no contexto domiciliar.", "atencao-domiciliar", "shield-alert", ["vulnerabilidade", "risco"], "in_development", false],
